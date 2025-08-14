@@ -6,174 +6,73 @@
   <title>Login | PowerGym</title>
   <style>
     /* Reset and base styles */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
+    *{ box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
 
-    body {
+    body{
       background: linear-gradient(135deg, #ff9035, #ff5e00);
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
       color: #fff;
     }
 
-    /* Navbar (Home page style) */
-    header {
-      background-color: #111;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 50px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    /* Navbar */
+    header{
+      background:#111; display:flex; justify-content:space-between; align-items:center;
+      padding:15px 50px; box-shadow:0 2px 5px rgba(0,0,0,.3);
+    }
+    .logo{ font-size:24px; font-weight:700; color:#00e0b8; letter-spacing:1px; }
+    nav ul{ list-style:none; display:flex; margin:0; padding:0; }
+    nav li{ margin:0 15px; }
+    nav a{
+      text-decoration:none; color:#fff; font-weight:500; padding:8px 16px; border-radius:5px; transition:.3s;
+    }
+    nav a:hover, nav a.active{ background:#00e0b8; color:#111; }
+
+    /* Main */
+    main{ flex:1; display:flex; justify-content:center; align-items:center; padding:40px 20px; }
+
+    .login-container{
+      background: rgba(0,0,0,.75);
+      padding: 40px 50px; border-radius: 15px; width: 360px;
+      box-shadow: 0 15px 30px rgba(0, 201, 167, .6);
+      text-align:center; animation: fadeInScale .6s ease forwards;
+    }
+    @keyframes fadeInScale{ from{opacity:0; transform:scale(.8);} to{opacity:1; transform:scale(1);} }
+
+    .login-container h2{
+      margin-bottom: 22px; font-weight:700; font-size:2rem; letter-spacing:1.1px; text-shadow:0 0 10px #00c9a7;
     }
 
-    .logo {
-      font-size: 24px;
-      font-weight: bold;
-      color: #00e0b8;
-      letter-spacing: 1px;
+    form{ display:flex; flex-direction:column; gap:16px; }
+
+    input[type="email"], input[type="password"]{
+      padding:14px 20px; border:none; border-radius:50px; font-size:1rem; outline:none;
+      background:#022c2a; color:#d1f7f4; box-shadow: inset 0 0 8px #007a6e; transition: box-shadow .3s, background .3s;
+    }
+    input[type="email"]:focus, input[type="password"]:focus{
+      box-shadow:0 0 12px #00c9a7; background:#004d47;
     }
 
-    nav ul {
-      list-style: none;
-      display: flex;
-      margin: 0;
-      padding: 0;
+    button{
+      background:#00c9a7; border:none; padding:15px 0; border-radius:50px; color:#022c2a;
+      font-size:1.05rem; font-weight:700; cursor:pointer; letter-spacing:1px;
+      box-shadow:0 6px 12px rgba(0,201,167,.7);
+      transition: background .3s, color .3s, transform .1s, opacity .2s;
     }
+    button:hover{ background:#ff6309; color:#e0f7f4; box-shadow:0 8px 20px rgba(0,157,138,.9); }
+    button:active{ transform: translateY(1px); }
+    button:disabled{ opacity:.6; cursor:not-allowed; }
 
-    nav ul li {
-      margin: 0 15px;
-    }
+    .msg{ font-size:.9rem; text-align:left; margin-top:-6px; margin-bottom:6px; padding-left:6px; color:#ffd5d5; display:none; }
+    .msg.ok{ color:#baf7d4; }
 
-    nav ul li a {
-      text-decoration: none;
-      color: white;
-      font-weight: 500;
-      padding: 8px 16px;
-      border-radius: 5px;
-      transition: 0.3s ease;
-    }
+    .signup-link{ margin-top:12px; font-size:.9rem; color:#9be7df; }
+    .signup-link a{ color:#9be7df; text-decoration:none; font-weight:600; }
+    .signup-link a:hover{ color:#00c9a7; text-decoration:underline; }
 
-    nav ul li a:hover,
-    nav ul li a.active {
-      background-color: #00e0b8;
-      color: #111;
-    }
-
-    /* Main Content */
-    main {
-      flex-grow: 1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 40px 20px;
-    }
-
-    .login-container {
-      background: rgba(0, 0, 0, 0.75);
-      padding: 40px 50px;
-      border-radius: 15px;
-      width: 360px;
-      box-shadow: 0 15px 30px rgba(0, 201, 167, 0.6);
-      text-align: center;
-      animation: fadeInScale 0.6s ease forwards;
-    }
-
-    @keyframes fadeInScale {
-      0% {
-        opacity: 0;
-        transform: scale(0.8);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    .login-container h2 {
-      margin-bottom: 25px;
-      font-weight: 700;
-      font-size: 2.2rem;
-      letter-spacing: 1.2px;
-      text-shadow: 0 0 10px #00c9a7;
-    }
-
-    .login-container form {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .login-container input[type="email"],
-    .login-container input[type="password"] {
-      padding: 14px 20px;
-      border: none;
-      border-radius: 50px;
-      font-size: 1rem;
-      outline: none;
-      transition: box-shadow 0.3s ease;
-      background: #022c2a;
-      color: #d1f7f4;
-      box-shadow: inset 0 0 8px #007a6e;
-    }
-
-    .login-container input[type="email"]:focus,
-    .login-container input[type="password"]:focus {
-      box-shadow: 0 0 12px #00c9a7;
-      background: #004d47;
-    }
-
-    .login-container button {
-      background: #00c9a7;
-      border: none;
-      padding: 15px 0;
-      border-radius: 50px;
-      color: #022c2a;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-      letter-spacing: 1px;
-      box-shadow: 0 6px 12px rgba(0, 201, 167, 0.7);
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-
-    .login-container button:hover {
-      background: #ff6309;
-      color: #e0f7f4;
-      box-shadow: 0 8px 20px rgba(0, 157, 138, 0.9);
-    }
-
-    .signup-link {
-      margin-top: 18px;
-      font-size: 0.9rem;
-      color: #9be7df;
-      transition: color 0.3s ease;
-    }
-
-    .signup-link a {
-      color: #9be7df;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .signup-link a:hover {
-      color: #00c9a7;
-      text-decoration: underline;
-    }
-
-    @media (max-width: 600px) {
-      nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-      .login-container {
-        width: 90%;
-        padding: 30px 20px;
-      }
+    @media (max-width:600px){
+      nav ul{ flex-wrap:wrap; justify-content:center; }
+      .login-container{ width:90%; padding:30px 20px; }
     }
   </style>
 </head>
@@ -196,15 +95,77 @@
   <main>
     <div class="login-container">
       <h2>Login to PowerGym</h2>
-      <form>
-        <input type="email" placeholder="Email Address" required />
-        <input type="password" placeholder="Password" required />
-        <button type="submit">Log In</button>
+
+      <form id="loginForm" novalidate>
+        <div>
+          <input id="email" name="email" type="email" placeholder="Email Address" required />
+          <div id="emailMsg" class="msg">Please enter a valid email (must include @ and .)</div>
+        </div>
+
+        <div>
+          <input id="password" name="password" type="password" placeholder="Password" required />
+          <div id="passMsg" class="msg">Password is required.</div>
+        </div>
+
+        <button type="submit" id="loginBtn">Log In</button>
       </form>
+
       <p class="signup-link">
         Don't have an account? <a href="signup.html">Sign Up</a>
       </p>
     </div>
   </main>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const emailMsg = document.getElementById('emailMsg');
+    const passMsg = document.getElementById('passMsg');
+    const loginBtn = document.getElementById('loginBtn');
+
+    // ✅ Correct JS regex (single backslashes inside <script>)
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function validate() {
+      let ok = true;
+
+      if (!email.value.trim() || !emailPattern.test(email.value.trim())) {
+        emailMsg.style.display = 'block';
+        ok = false;
+      } else {
+        emailMsg.style.display = 'none';
+      }
+
+      if (!password.value.trim()) {
+        passMsg.style.display = 'block';
+        ok = false;
+      } else {
+        passMsg.style.display = 'none';
+      }
+
+      return ok;
+    }
+
+    // Live checks
+    email.addEventListener('input', validate);
+    password.addEventListener('input', validate);
+
+    // Submit handler: validate, then redirect to Home
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!validate()) return;
+
+      // Optionally simulate processing
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Logging in...';
+
+      // Fake delay for UX; then redirect
+      setTimeout(() => {
+        alert('Login successful! Redirecting to Home...');
+        window.location.href = 'index.html';
+      }, 500);
+    });
+  </script>
 </body>
 </html>
