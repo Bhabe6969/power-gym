@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Membership | PowerGym</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f7f9;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navbar (Home page style) */
+    header {
+      background-color: #111;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #00e0b8;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 5px;
+      transition: 0.3s ease;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: #00e0b8;
+      color: #111;
+    }
+
+    /* Membership content */
+    main {
+      padding: 50px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #00c9a7;
+      margin-bottom: 40px;
+      font-size: 2.8rem;
+    }
+
+    .plans {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .plan {
+      background: white;
+      flex: 1 1 280px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 201, 167, 0.15);
+      padding: 30px 20px;
+      text-align: center;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .plan:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 30px rgba(0, 201, 167, 0.3);
+    }
+
+    .plan h2 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      color: #111;
+    }
+
+    .price {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #00c9a7;
+      margin-bottom: 20px;
+    }
+
+    .offer {
+      background-color: #00c9a7;
+      color: white;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 20px;
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 10px rgba(0, 201, 167, 0.5);
+    }
+
+    ul.features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 25px;
+      color: #555;
+      font-size: 1rem;
+    }
+
+    ul.features li {
+      margin: 12px 0;
+    }
+
+    footer {
+      background-color: #111;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">PowerGym</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="membership.html" class="active">Membership</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Sign Up</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Membership Plans</h1>
+
+    <div class="plans">
+      <div class="plan" data-plan="Basic">
+        <div class="offer">Best Value</div>
+        <h2>Basic</h2>
+        <div class="price">$20 <small>/ month</small></div>
+        <ul class="features">
+          <li>Access to gym equipment</li>
+          <li>1 personal training session/month</li>
+          <li>Free locker</li>
+        </ul>
+      </div>
+
+      <div class="plan" data-plan="Standard">
+        <div class="offer">Popular</div>
+        <h2>Standard</h2>
+        <div class="price">$35 <small>/ month</small></div>
+        <ul class="features">
+          <li>All Basic features</li>
+          <li>5 personal training sessions/month</li>
+          <li>Access to group classes</li>
+          <li>Nutrition consultation</li>
+        </ul>
+      </div>
+
+      <div class="plan" data-plan="Premium">
+        <div class="offer">Premium</div>
+        <h2>Premium</h2>
+        <div class="price">$50 <small>/ month</small></div>
+        <ul class="features">
+          <li>All Standard features</li>
+          <li>Unlimited personal training</li>
+          <li>Access to spa & sauna</li>
+          <li>Priority support</li>
+        </ul>
+      </div>
+
+      <div class="plan" data-plan="Day Pass">
+        <h2>Day Pass</h2>
+        <div class="price">$10 <small>/ day</small></div>
+        <ul class="features">
+          <li>One-day full access</li>
+          <li>Access to all equipment</li>
+          <li>No contract needed</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 PowerGym. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // This simulates login check. Change to `true` if user is logged in.
+    let isLoggedIn = false;
+
+    document.querySelectorAll(".plan").forEach(plan => {
+      plan.addEventListener("click", () => {
+        if (!isLoggedIn) {
+          alert("Please login to choose a membership plan.");
+          window.location.href = "login.html";
+        } else {
+          alert(`You have selected the ${plan.dataset.plan} plan!`);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

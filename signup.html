@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PowerGym - Sign Up</title>
+
+<style>
+  body{
+    margin:0;
+    font-family:"Segoe UI", Tahoma, sans-serif;
+    background: linear-gradient(135deg, #5d26c1, #3a7bd5);
+  }
+  /* Nav */
+  nav{
+    background:#111;
+    color:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    box-shadow:0 2px 5px rgba(0,0,0,.3);
+  }
+  .logo{ font-size:24px; font-weight:700; color:#00e0b8; letter-spacing:1px;}
+  nav ul{ list-style:none; display:flex; gap:18px; margin:0; padding:0;}
+  nav a{
+    color:#fff; text-decoration:none; font-weight:500;
+    padding:8px 16px; border-radius:6px; transition:.25s;
+  }
+  nav a:hover{ background:#222; }
+  nav a.active{ background:#00e0b8; color:#111; }
+
+  /* Card */
+  .signup-container{
+    background:#fff; width:350px; margin:60px auto; padding:30px;
+    border-radius:12px; box-shadow:0 8px 25px rgba(0,0,0,.2);
+    animation:fadeIn .8s ease-in-out;
+  }
+  .signup-container h2{ text-align:center; margin:0 0 18px; color:#333; }
+
+  .signup-container input{
+    width:100%; padding:12px; margin:10px 0;
+    border:1px solid #ccc; border-radius:6px; transition:.25s;
+    font-size:14px;
+  }
+  .signup-container input:focus{
+    border-color:#2575fc;
+    outline:none;
+    box-shadow:0 0 6px rgba(37,117,252,.35);
+  }
+
+  .signup-container button{
+    width:100%; padding:12px; border:0; border-radius:6px; cursor:pointer;
+    background:linear-gradient(to right, #3a7bd5, #5d26c1);
+    color:#fff; font-size:16px; font-weight:700; transition:.2s;
+  }
+  .signup-container button:hover{ transform:scale(1.02); }
+  .signup-container button[disabled]{ opacity:.55; cursor:not-allowed; }
+
+  .signup-container p{ text-align:center; font-size:14px; margin-top:12px; }
+  .signup-container a{ color:#3a7bd5; text-decoration:none; }
+  .signup-container a:hover{ text-decoration:underline; }
+
+  /* Messages / rules */
+  .msg{ font-size:13px; margin-top:4px; color:#d33; display:none; }
+  .msg.ok{ color:#2e8b57; }
+  .strength{ font-weight:700; margin:6px 0 2px; font-size:13px; }
+  .rules{ list-style:none; padding-left:0; margin:6px 0 0; font-size:12.5px; }
+  .rules li{ margin:4px 0; color:#d33; }
+  .rules li.valid{ color:#2e8b57; }
+
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(-12px);} to{opacity:1; transform:translateY(0);} }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="logo">PowerGym</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="membership.html">Membership</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="signup.html" class="active">Sign Up</a></li>
+  </ul>
+</nav>
+
+<!-- Sign Up -->
+<div class="signup-container">
+  <h2>Create Account</h2>
+
+  <form id="signupForm" action="login.html" method="POST" novalidate>
+    <input type="text" name="username" placeholder="Enter Username" required minlength="3">
+
+    <!-- Email + message -->
+    <input type="email" id="email" name="email" placeholder="Enter Email" required>
+    <div id="emailMsg" class="msg">Please enter a valid email (must include @ and .)</div>
+
+    <!-- Password -->
+    <input type="password" id="password" name="password" placeholder="Enter Password" required minlength="8">
+
+    <!-- Strength + rules -->
+    <div id="strengthText" class="strength"></div>
+    <ul class="rules">
+      <li id="r-len">At least 8 characters</li>
+      <li id="r-upper">At least 1 UPPERCASE letter</li>
+      <li id="r-lower">At least 1 lowercase letter</li>
+      <li id="r-num">At least 1 number</li>
+      <li id="r-special">At least 1 special symbol (!@#$%^&*)</li>
+    </ul>
+
+    <!-- Confirm -->
+    <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm Password" required minlength="8">
+    <div id="pwMsg" class="msg">Passwords do not match.</div>
+
+    <button id="submitBtn" type="submit" disabled>Sign Up</button>
+  </form>
+
+  <p>Already have an account? <a href="login.html">Login here</a></p>
+</div>
+
+<script>
+  // Elements
+  const email = document.getElementById('email');
+  const emailMsg = document.getElementById('emailMsg');
+  const pw = document.getElementById('password');
+  const cpw = document.getElementById('confirm_password');
+  const pwMsg = document.getElementById('pwMsg');
+  const submitBtn = document.getElementById('submitBtn');
+  const strengthText = document.getElementById('strengthText');
+
+  // Rule items
+  const rulesEls = {
+    len: document.getElementById('r-len'),
+    upper: document.getElementById('r-upper'),
+    lower: document.getElementById('r-lower'),
+    num: document.getElementById('r-num'),
+    special: document.getElementById('r-special')
+  };
+
+  // Email validation
+  function validateEmail(){
+    const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // requires @ and .
+    if (!email.value.trim()){
+      emailMsg.style.display = 'none';
+      return false;
+    }
+    if (pattern.test(email.value.trim())){
+      emailMsg.style.display = 'none';
+      return true;
+    } else {
+      emailMsg.textContent = 'Please enter a valid email (must include @ and .)';
+      emailMsg.style.display = 'block';
+      return false;
+    }
+  }
+
+  // Password rules + strength
+  function updateRulesAndStrength(p){
+    const hasLen = p.length >= 8;
+    const hasUpper = /[A-Z]/.test(p);
+    const hasLower = /[a-z]/.test(p);
+    const hasNum = /[0-9]/.test(p);
+    const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(p);
+
+    rulesEls.len.classList.toggle('valid', hasLen);
+    rulesEls.upper.classList.toggle('valid', hasUpper);
+    rulesEls.lower.classList.toggle('valid', hasLower);
+    rulesEls.num.classList.toggle('valid', hasNum);
+    rulesEls.special.classList.toggle('valid', hasSpecial);
+
+    const score = [hasLen, hasUpper, hasLower, hasNum, hasSpecial].filter(Boolean).length;
+
+    if (!p){
+      strengthText.textContent = '';
+    } else if (score <= 2){
+      strengthText.textContent = 'Strength: Weak';
+      strengthText.style.color = '#d33';
+    } else if (score <= 4){
+      strengthText.textContent = 'Strength: Medium';
+      strengthText.style.color = '#ff8c1a';
+    } else {
+      strengthText.textContent = 'Strength: Strong';
+      strengthText.style.color = '#2e8b57';
+    }
+
+    return score === 5; // all rules passed
+  }
+
+  // Match check + overall form enable/disable
+  function validateAll(){
+    const emailOk = validateEmail();
+    const rulesOk = updateRulesAndStrength(pw.value);
+    const matches = pw.value && pw.value === cpw.value;
+
+    if (!pw.value || !cpw.value){
+      pwMsg.style.display = 'none';
+    } else if (matches){
+      pwMsg.textContent = 'Passwords match.';
+      pwMsg.classList.add('ok');
+      pwMsg.style.display = 'block';
+    } else {
+      pwMsg.textContent = 'Passwords do not match.';
+      pwMsg.classList.remove('ok');
+      pwMsg.style.display = 'block';
+    }
+
+    submitBtn.disabled = !(emailOk && rulesOk && matches);
+  }
+
+  // Listeners
+  email.addEventListener('input', validateAll);
+  pw.addEventListener('input', validateAll);
+  cpw.addEventListener('input', validateAll);
+
+  // Final submit guard
+  document.getElementById('signupForm').addEventListener('submit', (e)=>{
+    if (submitBtn.disabled) e.preventDefault();
+  });
+</script>
+</body>
+</html>
