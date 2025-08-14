@@ -92,7 +92,7 @@
 <div class="signup-container">
   <h2>Create Account</h2>
 
-  <form id="signupForm" action="login.html" method="POST" novalidate>
+  <form id="signupForm" novalidate>
     <input type="text" name="username" placeholder="Enter Username" required minlength="3">
 
     <!-- Email + message -->
@@ -216,9 +216,13 @@
   pw.addEventListener('input', validateAll);
   cpw.addEventListener('input', validateAll);
 
-  // Final submit guard
+  // On submit: prevent default, show success, redirect to home page
   document.getElementById('signupForm').addEventListener('submit', (e)=>{
-    if (submitBtn.disabled) e.preventDefault();
+    e.preventDefault();
+    if (!submitBtn.disabled) {
+      alert("Signup successful! Redirecting to Home page...");
+      window.location.href = "index.html"; // go to home
+    }
   });
 </script>
 </body>
